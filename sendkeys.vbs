@@ -1,6 +1,16 @@
 Set fso=CreateObject("Scripting.FileSystemObject")
 
-filename = "C:\Users\login\Desktop\ffff.txt"
+If WScript.Arguments.Count = 0 Then
+   WScript.Echo "Uso: wscript sendkeys.vbs ""C:\caminho\arquivo.txt"""
+   WScript.Quit 1
+End If
+
+filename = WScript.Arguments(0)
+If Not fso.FileExists(filename) Then
+   WScript.Echo "Arquivo nao encontrado: " & filename
+   WScript.Quit 1
+End If
+
 listFile = fso.OpenTextFile(filename).ReadAll
 listLines = Split(listFile, vbCrLf)
 i = 0
